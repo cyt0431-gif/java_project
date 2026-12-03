@@ -10,7 +10,7 @@ public class StockManager implements Stocker {
     @Override
     public boolean addIngredient(Ingredient ingredient) {
         if (ingredient == null) {
-            throw new IllegalArgumentException("食材不能是 null");//應該是無此食材的意思嗎
+            throw new IllegalArgumentException("食材不能是 null");//應該是無此食材的意思嗎 (報告菜長官，陳佑倉覺得是)
         }
         if (findIngredient(ingredient.getId()) != null) {
             return false;

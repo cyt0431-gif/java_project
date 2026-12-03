@@ -73,7 +73,7 @@ public class Meal
         return price;
     }
 
-    public List<Ingredient> getIngredients() 
+    public List<Ingredient> getRecipe() 
     {
         return recipe;
     }
