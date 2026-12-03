@@ -46,7 +46,7 @@ public class MenuManager
         return new ArrayList<>(meals);
     }
 
-    public List<Meal> getCookableMeals() //讓你知道現在有哪些是能煮的
+    public List<Meal> getCookableMeals() //讓你知道現在有哪些是能煮的，測資的話要
     {
         List<Meal> cookable = new ArrayList<>();
         for (Meal meal : meals) 
