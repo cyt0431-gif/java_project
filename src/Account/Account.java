@@ -1,4 +1,5 @@
 package Account;
+
 public class Account {
     private String account_owner_name;
     private String phone_number;
@@ -23,5 +24,14 @@ public class Account {
         }else{
             this.password=password;
         }
+    }
+    public String getName(){
+        return this.account_owner_name;
+    }
+    public String getPhone(){
+        return this.phone_number;
+    }
+    public boolean checkPassword(String password){
+        return this.password.equals(password);
     }
 }
