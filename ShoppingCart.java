@@ -1,4 +1,4 @@
-import java.util.LinkedHashMap;//未完成版
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class ShoppingCart {
@@ -9,10 +9,11 @@ public class ShoppingCart {
         if(meal==null){
             throw new IllegalArgumentException("餐點不能為空");
         }
-        if (amount==0){
-            throw new IllegalArgumentException("數量不能為0");
+        if (amount<=0){
+            throw new IllegalArgumentException("數量應大於0");
         }
-        if(!meal.isCookable()){
+        int remaining = meal.getRemainingServings(getRequiredIngredients());
+        if(amount>remaining){
             throw new IllegalStateException("餐點["+meal.getName()+"]目前材料數量不足");
         }
         String mealId=meal.getId();
@@ -24,8 +25,12 @@ public class ShoppingCart {
             return false;
         }
         mealMap.remove(mealId);
-        quantitiesMap.remove(mealId);
+        Integer removedQuantity = quantitiesMap.remove(mealId);
+        if (removedQuantity != null) {
         return true;
+        } else {
+        return false;
+        }
     }
     public boolean setquantities(String mealId,int amount){
         if(mealId==null||mealId.isBlank()){
@@ -37,11 +42,30 @@ public class ShoppingCart {
         if(amount<=0){
             return removeMeal(mealId);
         }
+        int currentAmount=quantitiesMap.get(mealId);
+        int diff=amount-currentAmount;
+        if (diff > 0) {
+        Meal target = mealMap.get(mealId);
+        int remaining = target.getRemainingServings(getRequiredIngredients());
+        if (diff > remaining) {
+            throw new IllegalStateException("餐點[" + target.getName() + "]目前材料數量不足，最多只能再加點 " + remaining + " 份");
+        }
+        }
         quantitiesMap.put(mealId,amount);
         return true;
     }
-    public boolean isEmpty() {
-        return quantitiesMap.isEmpty();
+    public Map<String, Integer> getRequiredIngredients() {
+        Map<String, Integer> required = new LinkedHashMap<>();
+        for (Map.Entry<String, Integer> entry : quantitiesMap.entrySet()) {
+            Meal meal = mealMap.get(entry.getKey());
+            int mealQty = entry.getValue();
+
+            Map<String, Integer> mealCost = meal.calculateRequiredIngredients(mealQty);
+            for (Map.Entry<String, Integer> costEntry : mealCost.entrySet()) {
+                required.merge(costEntry.getKey(), costEntry.getValue(), Integer::sum);
+            }
+        }
+        return required;
     }
 
     // 回傳複本，避免外部直接修改購物車內部資料。
@@ -52,9 +76,20 @@ public class ShoppingCart {
     public Map<String, Meal> getMeals() {
         return new LinkedHashMap<>(mealMap);
     }
+
     public void clearShoppingCart(){
         mealMap.clear();
         quantitiesMap.clear();
+    }
+    public int getTotalMealCount() {
+        int count = 0;
+        for (int qty : quantitiesMap.values()) {
+            count += qty;
+        }
+        return count;
+    }
+    public boolean isEmpty() {
+        return quantitiesMap.isEmpty();
     }
     public String getCartSummary() {
         if (isEmpty()) {
