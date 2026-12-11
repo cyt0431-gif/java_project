@@ -10,6 +10,9 @@ public class test {
         System.out.println(AccountList.findAccountByPhone("0905761576"));
         for(int i=0;i<10;i++){
             AccountList.loginByUsername("你媽"+i, "Password"+i);
+            if(i==2){
+                AccountList.loginByUsername("你媽", "Password"+i);
+            }
         }
     }
 }

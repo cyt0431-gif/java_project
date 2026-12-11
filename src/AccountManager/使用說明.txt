@@ -1,0 +1,7 @@
+boolean accountRegister(String account_owner_name,String phone_number,String password)
+void deleteAccount(Account temp)
+Account loginByUsername(String  account_owner_name,String password)
+Account loginByPhone(String  phone_number,String password)
+
+
+

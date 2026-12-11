@@ -58,4 +58,7 @@ public class AccountManager {
             throw new IllegalArgumentException("輸錯密碼了密碼的");
         }
     }
+    public String showAccount(Account account){
+        return account.getName()+" "+account.getPhone();
+    }
 }
