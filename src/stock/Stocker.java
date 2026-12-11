@@ -3,7 +3,6 @@ public interface Stocker {
 
     boolean addIngredient(Ingredient ingredient);
 
-
     Ingredient findIngredient(String id);
 
     boolean addStockForNextDay(String id, int amount);

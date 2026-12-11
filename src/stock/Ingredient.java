@@ -48,12 +48,17 @@ public class Ingredient {
     }
 
 
+    // 記下目前需求和庫存的差額，供店家端顯示。
+    void recordShortage(int amount) {
+        shortageQuantity = amount - quantity;
+    }
+
     public boolean deductQuantity(int amount) {
         if (amount <= 0) {
             throw new IllegalArgumentException("扣除份數必須大於 0");
         }
         if (amount > quantity) {
-            shortageQuantity = amount - quantity;
+            recordShortage(amount);
             return false;
         }
 
