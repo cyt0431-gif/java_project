@@ -16,7 +16,7 @@ public class AccountManager {
             Account temp_account=new Account(account_owner_name,phone_number,password);//創建新帳號
             this.phone_correspond_to_account_HashMap.put(phone_number,temp_account);//分別推入兩個map
             this.username_correspond_to_account_HashMap.put(account_owner_name,temp_account);
-            System.out.println("帳號建立成功!");
+            //System.out.println("帳號建立成功!");
             return true;
         }
     }
@@ -41,7 +41,7 @@ public class AccountManager {
         if(!findAccountByUsername(account_owner_name)){
             throw new IllegalArgumentException("查無此使用者");
         }else if(username_correspond_to_account_HashMap.get(account_owner_name).checkPassword(password)){//前面是帳號後面是密碼
-            System.out.println("成功登入，歡迎"+username_correspond_to_account_HashMap.get(account_owner_name).getName()+"回來");
+            //System.out.println("成功登入，歡迎"+username_correspond_to_account_HashMap.get(account_owner_name).getName()+"回來");
             return username_correspond_to_account_HashMap.get(account_owner_name);
         }else{
             throw new IllegalArgumentException("輸錯密碼了密碼的");
@@ -52,7 +52,7 @@ public class AccountManager {
         if(!findAccountByPhone(phone_number)){
             throw new IllegalArgumentException("查無此電話");
         }else if(phone_correspond_to_account_HashMap.get(phone_number).checkPassword(password)){
-            System.out.println("成功登入，歡迎"+phone_correspond_to_account_HashMap.get(phone_number).getName()+"回來");
+            //System.out.println("成功登入，歡迎"+phone_correspond_to_account_HashMap.get(phone_number).getName()+"回來");
             return phone_correspond_to_account_HashMap.get(phone_number);
         }else{
             throw new IllegalArgumentException("輸錯密碼了密碼的");
