@@ -1,4 +1,4 @@
-
+package stock;
 import java.util.ArrayList;
 
 

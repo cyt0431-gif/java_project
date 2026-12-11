@@ -1,3 +1,4 @@
+package stock;
 // 存放單一食材的基本資料與目前庫存，庫存以整數份計算。
 public class Ingredient {
     private final String id;   
