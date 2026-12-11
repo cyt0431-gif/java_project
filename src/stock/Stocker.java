@@ -1,3 +1,4 @@
+package stock;
 // 定義 Shop 可以透過 StockManager 使用的食材庫存操作。
 public interface Stocker {
 
