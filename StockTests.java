@@ -1,4 +1,3 @@
-//這是測資 報告可以用
 import stock.Ingredient;
 import stock.Stocker;
 import stock.StockManager;
