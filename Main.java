@@ -1,3 +1,4 @@
+//目前是直接指定有沈麼餐點
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
